@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo APK - تحميل تطبيقات وألعاب أندرويد مجاناً</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #ffffff;
+            --accent: #FFC107;
+            --dark: #333;
+            --light: #f5f5f5;
+            --gray: #e0e0e0;
+            --text: #212121;
+            --text-light: #757575;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* التصميم العام */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            border-radius: 2px;
+        }
+        
+        /* الشريط العلوي */
+        .top-bar {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-icons a {
+            color: var(--secondary);
+            margin-left: 15px;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background-color: var(--secondary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 45px;
+            margin-left: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--primary-light);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 8px 15px;
+            width: 300px;
+        }
+        
+        .search-container input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 15px;
+            outline: none;
+        }
+        
+        .search-container button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--secondary);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,100 0,100" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .hero-image {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            height: 90%;
+            transform: translateX(-20%);
+            opacity: 0.15;
+        }
+        
+        /* الأقسام */
+        .section {
+            padding: 70px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .view-all:hover {
+            color: var(--primary-dark);
+        }
+        
+        .view-all i {
+            margin-right: 5px;
+        }
+        
+        /* بطاقات التطبيقات */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .app-card {
+            background: var(--secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .app-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            z-index: 2;
+        }
+        
+        .app-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .app-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .app-card:hover .app-image img {
+            transform: scale(1.05);
+        }
+        
+        .app-details {
+            padding: 20px;
+        }
+        
+        .app-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .app-developer {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .app-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .app-rating {
+            display: flex;
+            align-items: center;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .app-rating i {
+            margin-left: 3px;
+            font-size: 14px;
+        }
+        
+        .app-size {
+            background: var(--light);
+            color: var(--text-light);
+            padding: 3px 8px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        
+        .app-versions {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .app-versions-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .app-versions-title i {
+            margin-left: 5px;
+        }
+        
+        .version-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed var(--gray);
+        }
+        
+        .version-item:last-child {
+            border-bottom: none;
+        }
+        
+        .version-name {
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .version-date {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+        
+        /* الفئات */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: var(--secondary);
+            border-radius: var(--border-radius);
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .category-card:hover .category-icon,
+        .category-card:hover .category-name {
+            color: var(--secondary);
+        }
+        
+        .category-icon {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+        
+        .category-name {
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        /* التذييل */
+        .footer {
+            background: linear-gradient(to bottom, var(--primary-dark), var(--primary));
+            color: var(--secondary);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-about {
+            max-width: 300px;
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        /* التطبيقات المميزة */
+        .featured-apps {
+            background: var(--light);
+        }
+        
+        /* التطبيقات الأكثر شعبية */
+        .popular-apps .app-card {
+            display: flex;
+            height: 150px;
+        }
+        
+        .popular-apps .app-image {
+            width: 120px;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        
+        .popular-apps .app-details {
+            flex-grow: 1;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .navbar-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                width: 100%;
+                margin-top: 15px;
+                order: 3;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 15px;
+            }
+            
+            .app-image {
+                height: 150px;
+            }
+            
+            .popular-apps .app-card {
+                height: auto;
+                flex-direction: column;
+            }
+            
+            .popular-apps .app-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div>مرحباً بك في Modo APK - أكبر مكتبة تطبيقات وألعاب أندرويد!</div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232E7D32'><path d='M5,3C3.89,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3H5M6,9H8V15H6V9M9,9H12V10.5H11V15H9V9M13,9H15V10.5H14V15H13V9M16,9H18V10.5H17V15H16V9Z'/></svg>" alt="Modo APK">
+                    <h1>Modo <span>APK</span></h1>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#">التطبيقات</a></li>
+                    <li><a href="#">الألعاب</a></li>
+                    <li><a href="#">الفئات</a></li>
+                    <li><a href="#">الأحدث</a></li>
+                    <li><a href="#">الشائع</a></li>
+                    <li><a href="#">المميز</a></li>
+                </ul>
+                
+                <div class="search-container">
+                    <input type="text" placeholder="ابحث عن التطبيقات أو الألعاب...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>تحميل أحدث تطبيقات وألعاب أندرويد مجاناً</h1>
+                <p>Modo APK يوفر لك أحدث التطبيقات والألعاب بصيغة APK مجاناً وبسرعة فائقة. جميع الملفات آمنة وخالية من الفيروسات وتم فحصها بدقة.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn"><i class="fas fa-download"></i> تصفح التطبيقات</a>
+                    <a href="#" class="btn btn-outline"><i class="fas fa-gamepad"></i> تصفح الألعاب</a>
+                </div>
+            </div>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='%23ffffff' opacity='0.2'><path d='M200,50C125,50 62.5,112.5 62.5,187.5C62.5,262.5 125,325 200,325C275,325 337.5,262.5 337.5,187.5C337.5,112.5 275,50 200,50Z'/><path d='M200,75C258.5,75 305,121.5 305,180C305,238.5 258.5,285 200,285C141.5,285 95,238.5 95,180C95,121.5 141.5,75 200,75Z'/><path d='M200,100C192,100 185,107 185,115C185,123 192,130 200,130C208,130 215,123 215,115C215,107 208,100 200,100Z'/></svg>" alt="Android Apps" class="hero-image">
+        </div>
+    </section>
+    
+    <!-- التطبيقات المميزة -->
+    <section class="section featured-apps">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تطبيقات مميزة</h2>
+                <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="apps-grid">
+                <!-- تطبيق 1 -->
+                <div class="app-card">
+                    <div class="app-card-badge">مميز</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=WhatsApp" alt="WhatsApp">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">WhatsApp Messenger</h3>
+                        <div class="app-developer">WhatsApp LLC</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.8
+                            </div>
+                            <div class="app-size">42 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v2.23.18.84</span>
+                                <span class="version-date">12/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v2.23.17.82</span>
+                                <span class="version-date">05/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v2.23.16.80</span>
+                                <span class="version-date">28/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 2 -->
+                <div class="app-card">
+                    <div class="app-card-badge">جديد</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Instagram" alt="Instagram">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Instagram</h3>
+                        <div class="app-developer">Instagram LLC</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.7
+                            </div>
+                            <div class="app-size">68 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v289.0.0.18.119</span>
+                                <span class="version-date">15/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v288.0.0.17.118</span>
+                                <span class="version-date">08/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v287.0.0.16.117</span>
+                                <span class="version-date">01/10/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 3 -->
+                <div class="app-card">
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Spotify" alt="Spotify">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Spotify Music</h3>
+                        <div class="app-developer">Spotify Ltd.</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.6
+                            </div>
+                            <div class="app-size">55 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v8.8.76.612</span>
+                                <span class="version-date">10/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v8.8.74.609</span>
+                                <span class="version-date">03/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v8.8.72.605</span>
+                                <span class="version-date">26/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 4 -->
+                <div class="app-card">
+                    <div class="app-card-badge">شائع</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=TikTok" alt="TikTok">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">TikTok - فيديوهات قصيرة</h3>
+                        <div class="app-developer">TikTok Pte. Ltd.</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.5
+                            </div>
+                            <div class="app-size">120 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v31.5.5</span>
+                                <span class="version-date">14/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v31.4.4</span>
+                                <span class="version-date">07/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v31.3.3</span>
+                                <span class="version-date">30/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- التطبيقات الأكثر شعبية -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الأكثر شعبية</h2>
+                <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="apps-grid">
+                <!-- تطبيق 1 -->
+                <div class="app-card">
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=YouTube" alt="YouTube">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">YouTube</h3>
+                        <div class="app-developer">Google LLC</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.9
+                            </div>
+                            <div class="app-size">75 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v18.40.34</span>
+                                <span class="version-date">13/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v18.39.42</span>
+                                <span class="version-date">06/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v18.38.44</span>
+                                <span class="version-date">29/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 2 -->
+                <div class="app-card">
+                    <div class="app-card-badge">محدث</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Snapchat" alt="Snapchat">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Snapchat</h3>
+                        <div class="app-developer">Snap Inc</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.3
+                            </div>
+                            <div class="app-size">105 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v12.65.0.38</span>
+                                <span class="version-date">11/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v12.64.0.36</span>
+                                <span class="version-date">04/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v12.63.0.34</span>
+                                <span class="version-date">27/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 3 -->
+                <div class="app-card">
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Facebook" alt="Facebook">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Facebook</h3>
+                        <div class="app-developer">Meta Platforms, Inc.</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.0
+                            </div>
+                            <div class="app-size">95 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v428.0.0.31.113</span>
+                                <span class="version-date">09/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v427.0.0.30.112</span>
+                                <span class="version-date">02/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v426.0.0.29.111</span>
+                                <span class="version-date">25/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- تطبيق 4 -->
+                <div class="app-card">
+                    <div class="app-card-badge">مميز</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Telegram" alt="Telegram">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Telegram Messenger</h3>
+                        <div class="app-developer">Telegram FZ-LLC</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.8
+                            </div>
+                            <div class="app-size">65 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v10.2.3</span>
+                                <span class="version-date">16/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v10.2.2</span>
+                                <span class="version-date">09/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v10.2.1</span>
+                                <span class="version-date">02/10/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- الفئات -->
+    <section class="section categories">
+        <div class="container">
+            <h2 class="section-title">تصفح حسب الفئة</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="category-name">الألعاب</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="category-name">الأمان</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="category-name">الموسيقى</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="category-name">الفيديو</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="category-name">الكاميرا</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="category-name">الكتب</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="category-name">التسوق</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">الطعام</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="category-name">التعليم</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="category-name">المواصلات</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="category-name">الصحة</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="category-name">المال</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- الألعاب -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ألعاب شعبية</h2>
+                <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="apps-grid">
+                <!-- لعبة 1 -->
+                <div class="app-card">
+                    <div class="app-card-badge">جديد</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Free+Fire" alt="Free Fire">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Free Fire MAX</h3>
+                        <div class="app-developer">Garena International</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.7
+                            </div>
+                            <div class="app-size">1.2 GB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v1.100.1</span>
+                                <span class="version-date">15/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v1.99.1</span>
+                                <span class="version-date">08/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v1.98.1</span>
+                                <span class="version-date">01/10/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- لعبة 2 -->
+                <div class="app-card">
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Subway+Surfers" alt="Subway Surfers">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Subway Surfers</h3>
+                        <div class="app-developer">SYBO Games</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.6
+                            </div>
+                            <div class="app-size">350 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v3.15.0</span>
+                                <span class="version-date">12/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v3.14.0</span>
+                                <span class="version-date">05/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v3.13.0</span>
+                                <span class="version-date">28/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- لعبة 3 -->
+                <div class="app-card">
+                    <div class="app-card-badge">مميز</div>
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=Clash+of+Clans" alt="Clash of Clans">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">Clash of Clans</h3>
+                        <div class="app-developer">Supercell</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.8
+                            </div>
+                            <div class="app-size">280 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v15.547.5</span>
+                                <span class="version-date">14/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v15.546.4</span>
+                                <span class="version-date">07/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v15.545.3</span>
+                                <span class="version-date">30/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+                
+                <!-- لعبة 4 -->
+                <div class="app-card">
+                    <div class="app-image">
+                        <img src="https://via.placeholder.com/300x180/2E7D32/FFFFFF?text=8+Ball+Pool" alt="8 Ball Pool">
+                    </div>
+                    <div class="app-details">
+                        <h3 class="app-title">8 Ball Pool</h3>
+                        <div class="app-developer">Miniclip.com</div>
+                        <div class="app-meta">
+                            <div class="app-rating">
+                                <i class="fas fa-star"></i> 4.5
+                            </div>
+                            <div class="app-size">120 MB</div>
+                        </div>
+                        <div class="app-versions">
+                            <div class="app-versions-title">
+                                <i class="fas fa-history"></i> الإصدارات الأخيرة
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v5.13.0</span>
+                                <span class="version-date">11/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v5.12.1</span>
+                                <span class="version-date">04/10/2023</span>
+                            </div>
+                            <div class="version-item">
+                                <span class="version-name">v5.11.0</span>
+                                <span class="version-date">27/09/2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn" style="width: 100%; margin-top: 15px;">تحميل APK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">Modo APK</div>
+                    <p>موقع Modo APK هو أفضل مصدر لتحميل أحدث تطبيقات وألعاب أندرويد مجاناً. نوفر ملفات APK الأصلية والآمنة مع تحديثات مستمرة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-section">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#"><i class="fas fa-mobile-alt"></i> التطبيقات</a></li>
+                        <li><a href="#"><i class="fas fa-gamepad"></i> الألعاب</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> المميزة</a></li>
+                        <li><a href="#"><i class="fas fa-fire"></i> الأكثر شعبية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-section">
+                    <h3 class="footer-title">الفئات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gamepad"></i> الألعاب</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> الأمان</a></li>
+                        <li><a href="#"><i class="fas fa-music"></i> الموسيقى</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> الفيديو</a></li>
+                        <li><a href="#"><i class="fas fa-camera"></i> الكاميرا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-section">
+                    <h3 class="footer-title">معلومات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-info-circle"></i> عن الموقع</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> الشروط والأحكام</a></li>
+                        <li><a href="#"><i class="fas fa-lock"></i> سياسة الخصوصية</a></li>
+                        <li><a href="#"><i class="fas fa-ban"></i> إخلاء المسؤولية</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 Modo APK. هذا الموقع غير مرتبط بـ Google أو Android أو أي من العلامات التجارية المذكورة.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // كود JavaScript بسيط للتحكم في تفاعلية الموقع
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة تأثير للبطاقات عند التمرير
+            const appCards = document.querySelectorAll('.app-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            appCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // إضافة تأثير للفئات
+            const categoryCards = document.querySelectorAll('.category-card');
+            
+            categoryCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
